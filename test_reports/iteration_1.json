@@ -1,0 +1,32 @@
+{
+  "summary": "Full backend + frontend smoke testing for Autobusai.lt (Lithuanian bus dispatch). 16/16 pytest backend tests passed covering auth (admin/dispatcher/driver login, /auth/me, register, duplicate, bad password), users (list, drivers, RBAC), buses CRUD with RBAC (driver blocked from POST, dispatcher blocked from DELETE), routes CRUD, full shift lifecycle (create->my->start->occupancy->complete) and dashboard stats. Frontend: login page loads in Lithuanian with 3 demo buttons (Admin/Dispečeris/Vairuotojas); admin login -> /admin shows all 5 nav items (Apžvalga, Vairuotojai, Autobusai, Maršrutai, Grafikai); Autobusai page renders table with 'Pridėti autobusą' button; dispatcher/driver logins succeed and return user-specific dashboard content.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [
+      {"flow": "Dispatcher/Driver post-login routing", "issue": "After successful login, URL stays at '/' instead of navigating to dedicated '/dispeceris' or '/vairuotojas' paths (admin correctly redirects to /admin). Dashboard content still renders, but deep-link / role-scoped routes may not be reachable via URL. Verify App.js role-based redirect after login.", "affected_selectors": ["router redirect after login"]}
+    ],
+    "design_issues": []
+  },
+  "test_report_links": ["/app/backend/tests/backend_test.py", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": [
+    "Verify post-login redirect for dispatcher and driver roles routes to /dispeceris and /vairuotojas respectively (admin works correctly)."
+  ],
+  "critical_code_review_comments": [
+    "server.py uses deprecated @app.on_event('startup'/'shutdown') - consider migrating to FastAPI lifespan handlers.",
+    "CORS configured with allow_origins=['*'] AND allow_credentials=True - browsers will reject this combination; relies on allow_origin_regex='.*' which works but is permissive. Tighten to explicit origins for production.",
+    "JWT secret read via os.environ['JWT_SECRET'] every request - fine, but no rotation/refresh token mechanism.",
+    "No brute-force lockout on /auth/login (playbook requires lockout after 5 failed attempts).",
+    "httpOnly cookie set with samesite='none' secure=True - good for cross-site; verify frontend uses credentials:'include' consistently.",
+    "server.py is 559 lines single-file; consider splitting models/routes/auth into modules once >700 lines.",
+    "No pagination on list endpoints (.to_list(1000/2000)) - OK for MVP but flag for scale."
+  ],
+  "updated_files": ["/app/backend/tests/backend_test.py", "/app/test_reports/iteration_1.json"],
+  "success_rate": {"backend": "100%", "frontend": "~90%"},
+  "test_credentials": "admin@autobusai.lt/admin123, dispeceris@autobusai.lt/dispatch123, vairuotojas@autobusai.lt/driver123 (all confirmed working)",
+  "seed_data_creation": "Tests create/delete TEST_ prefixed buses/routes/shifts and a TEST_ user during run; cleanup performed in-test.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Backend fully validated via /app/backend/tests/backend_test.py (pytest, 16 tests). Bearer-token auth works; cookie auth also set. Only open item is verifying dispatcher/driver post-login URL redirect. Demo buttons on /login labeled Admin, Dispečeris, Vairuotojas.",
+  "rca of the issue": "N/A - no blocking bugs. Minor routing observation: dispatcher/driver post-login lands on '/' which still renders role dashboard (likely conditional render on root), but admin lands on '/admin'. Inconsistency in UX; check App.js / LoginPage.jsx navigate() calls per role."
+}

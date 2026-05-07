@@ -1,0 +1,119 @@
+{
+  "theme": "light",
+  "archetype": "Swiss & High-Contrast (Archetype 4)",
+  "language": "Lithuanian (LT)",
+  "typography": {
+    "fonts": {
+      "heading": "Outfit",
+      "body": "IBM Plex Sans",
+      "mono": "IBM Plex Mono"
+    },
+    "scales": {
+      "h1": "text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-none font-bold",
+      "h2": "text-2xl sm:text-3xl lg:text-4xl tracking-tight leading-tight font-semibold",
+      "h3": "text-xl sm:text-2xl leading-snug font-medium",
+      "h4": "text-lg sm:text-xl leading-snug font-medium",
+      "body_base": "text-base leading-relaxed",
+      "body_sm": "text-sm leading-normal",
+      "overline": "text-xs uppercase tracking-[0.2em] font-semibold"
+    },
+    "rules": "Never center by default. Left-align dense content. Use tracking-tight for headings."
+  },
+  "colors": {
+    "background": {
+      "primary": "#FFFFFF",
+      "secondary": "#F4F4F5",
+      "tertiary": "#E4E4E7"
+    },
+    "text": {
+      "primary": "#09090B",
+      "secondary": "#52525B",
+      "tertiary": "#71717A",
+      "inverse": "#FFFFFF"
+    },
+    "brand": {
+      "primary": "#09090B",
+      "accent": "#2563EB"
+    },
+    "status": {
+      "success": "#16A34A",
+      "success_bg": "#DCFCE7",
+      "warning": "#EAB308",
+      "warning_bg": "#FEF9C3",
+      "danger": "#DC2626",
+      "danger_bg": "#FEE2E2",
+      "info": "#2563EB",
+      "info_bg": "#DBEAFE"
+    },
+    "border": {
+      "default": "#E4E4E7",
+      "strong": "#D4D4D8",
+      "focus": "#2563EB"
+    },
+    "rules": "Color is function only. 95% of UI should be monochrome. Use Status colors for real-time fleet states and occupancy levels."
+  },
+  "spacing_and_layout": {
+    "strategy": "The 'Control Room' Grid (For Dashboards/Analytics)",
+    "grid_system": "grid-cols-1 md:grid-cols-3 lg:grid-cols-4. Tight gaps (gap-4 or gap-6).",
+    "alignment": "Every pixel must be utilized. Use h-full on children to ensure they stretch. No jagged bottoms.",
+    "padding": "Generous inner padding for distinct sections (p-6 or p-8). Compact padding for data rows (p-3 or p-4).",
+    "surface_style": "Grid Borders (The Technical Look). Expose the skeleton. border-collapse style layout. Minimal border radius (rounded-none or rounded-sm)."
+  },
+  "components": {
+    "buttons": "Flat, sharp edges (rounded-sm). Primary: Solid black, text white. Secondary: Outline 1px border-zinc-200. High contrast hover states (e.g., hover:bg-zinc-800).",
+    "cards": "Avoid floating soft-shadow cards. Use rectangular flat geometries with 1px border. Background white. No drop shadows.",
+    "forms": "Use Shadcn Form, Input, Select, Calendar. Override rounded-md to rounded-sm. Strict focus states.",
+    "tables": "Dense rows, left-aligned data. Use sticky headers. Subtle bottom borders. No alternating row background unless necessary for density.",
+    "navigation": "Sidebar for Admin/Dispatcher (Solid background #F4F4F5, 1px right border). Bottom bar or simple top nav for Driver (Mobile-first).",
+    "badges": "Square or slightly rounded (rounded-sm). Text-xs, uppercase, bold tracking. Used heavily for bus statuses (Active, Delayed, Maintenance)."
+  },
+  "motion": {
+    "interactions": "Minimalist micro-interactions. Crisp hover states (bg color shifts, border darkens, slight -translate-y-[1px]).",
+    "transitions": "Fast and purposeful. 150ms ease-in-out.",
+    "real_time_updates": "Subtle flash or highlight (e.g., quick background pulse in green/yellow) when occupancy or route data updates via polling."
+  },
+  "icons_and_assets": {
+    "library": "@phosphor-icons/react",
+    "usage": "Use Duotone or Regular weight. Dense, recognizable transportation/logistics icons (Bus, MapPin, Users, Calendar, SteeringWheel, WarningCircle)."
+  },
+  "specific_views": {
+    "admin_dashboard": "Data-heavy. Manage drivers, buses, routes. Use large tables, explicit action buttons. Clear visual hierarchy.",
+    "dispatcher_dashboard": "The Control Room. Real-time overview. Use 'hero row' of KPIs (Total Buses, Active Drivers, Average Occupancy). Split view: Route grid on left, real-time map or status feed on right.",
+    "driver_view": "Mobile-first priority. Huge tap targets. Current shift prominently displayed. Swipe-to-complete or large 'Atlikta' (Done) buttons. High-contrast typography for outdoor sunlight readability."
+  },
+  "media": {
+    "driver_avatars": [
+      {
+        "url": "https://images.unsplash.com/photo-1698465358843-5f5a24271bfd?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjV8MHwxfHNlYXJjaHw0fHxidXMlMjBkcml2ZXIlMjBwb3J0cmFpdHxlbnwwfHx8fDE3NzgxNDIwMTd8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Driver portrait male inside truck/bus",
+        "category": "avatar"
+      },
+      {
+        "url": "https://images.pexels.com/photos/15838425/pexels-photo-15838425.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Driver standing by bus door",
+        "category": "avatar"
+      }
+    ],
+    "fleet_backgrounds": [
+      {
+        "url": "https://images.unsplash.com/photo-1632276536839-84cad7fd03b0?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1OTN8MHwxfHNlYXJjaHwxfHxjaXR5JTIwYnVzfGVufDB8fHx8MTc3ODE0MjAxN3ww&ixlib=rb-4.1.0&q=85",
+        "description": "Blue city bus driving",
+        "category": "background"
+      }
+    ]
+  },
+  "accessibility": {
+    "contrast": "Maintain strict APCA/WCAG AA contrast ratios.",
+    "focus_states": "Visible focus outlines required for all inputs/buttons (focus:ring-2 focus:ring-blue-600 focus:outline-none focus:ring-offset-1).",
+    "testing": "All interactive and key informational elements MUST include a `data-testid` attribute (e.g., `data-testid=\"shift-complete-btn\"`)."
+  },
+  "instructions_to_main_agent": [
+    "Generate a Lithuanian (LT) language UI. Use terms like 'Pradžia' (Home), 'Maršrutai' (Routes), 'Vairuotojai' (Drivers), 'Tvarkaraščiai' (Schedules).",
+    "Install and use `@phosphor-icons/react` for iconography.",
+    "Implement role-based routing and specialized dashboards (Admin, Dispatcher, Driver).",
+    "Driver dashboard MUST be mobile-first with large, easily tappable elements.",
+    "Do not use generic Shadcn soft-shadow cards. Apply the 'Swiss & High-Contrast' aesthetic: flat surfaces, 1px borders, square edges (rounded-none or rounded-sm).",
+    "Use Recharts or similar for KPI visualisations in the Dispatcher view.",
+    "Include real-time polling logic or placeholders simulating real-time occupancy and bus status updates."
+  ]
+}
